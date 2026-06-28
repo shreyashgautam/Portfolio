@@ -83,25 +83,22 @@ export default function Certificates() {
     <section 
       ref={targetRef} 
       id="certificates" 
-      className="relative h-[300vh] bg-[#030611] overflow-visible"
+      className="relative h-[300vh] bg-[#030611]/40 overflow-visible"
     >
       {/* Sticky viewport frame that locks active user scrolling in place */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center bg-[#030611]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center bg-transparent">
         
         {/* Ambient high-tech neon matrix background grids & light sparks */}
         <div className="absolute inset-0 tech-dot-grid opacity-[0.08] pointer-events-none" />
         <div className="absolute top-1/4 left-1/3 w-[35vw] h-[35vw] rounded-full bg-blue-900/5 glow-spot pointer-events-none" />
         <div className="absolute bottom-1/3 right-1/4 w-[40vw] h-[40vw] rounded-full bg-[#FF4B00]/3 glow-spot pointer-events-none" />
         
-        {/* Massive editorial background word "Awards" with precise numeric counter */}
-        <div className="absolute top-[5%] sm:top-[8%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-          <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
-            Awards
-            <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-              ({certificates.length})
-            </span>
-          </h2>
-        </div>
+      {/* Massive editorial background word "Awards" */}
+      <div className="absolute top-[5%] sm:top-[8%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
+          Awards
+        </h2>
+      </div>
 
         {/* Dynamic & High-Impact Section Header - Placed strategically above the carousel */}
         <div className="relative z-10 px-[6vw] md:px-[10vw] mb-12 sm:mb-16 text-left flex flex-col md:flex-row md:items-end justify-between gap-6">

@@ -158,19 +158,17 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="relative px-4 sm:px-8 py-24 bg-[#030712] border-t border-white/5 overflow-hidden">
+    <>
+      <section id="projects" className="relative px-4 sm:px-8 py-24 bg-[#030712]/40 border-t border-white/5 overflow-hidden">
       {/* Background Grid Accent */}
       <div className="absolute inset-0 tech-dot-grid opacity-20 pointer-events-none" />
       <div className="absolute top-1/4 right-0 w-[50vw] h-[50vw] rounded-full bg-[#FF4B00]/3 glow-spot" />
       <div className="absolute bottom-1/4 left-0 w-[50vw] h-[50vw] rounded-full bg-blue-900/3 glow-spot" />
 
-      {/* Massive editorial background word "Projects" with precise numeric counter */}
+      {/* Massive editorial background word "Deployments" */}
       <div className="absolute top-[3%] sm:top-[6%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
-          Projects
-          <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-            ({Object.keys(projects).length})
-          </span>
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
+          Deployments
         </h2>
       </div>
 
@@ -410,11 +408,14 @@ export default function Projects() {
           </button>
         </motion.div>
 
-        {/* Cinematic Full-Page Quote Section - Inspired by Image 1 with Scroll-Reveal Dynamics */}
-        <div 
-          ref={containerRef}
-          className="relative min-h-[110vh] w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#060814] via-[#03050c] to-[#0a0d1a] mt-32 rounded-3xl border border-white/10 py-32 px-4 select-none shadow-[0_0_50px_rgba(3,5,12,0.8)]"
-        >
+      </div>
+    </section>
+
+    {/* Cinematic Full-Page Quote Section - Inspired by Image 1 with Scroll-Reveal Dynamics */}
+    <div 
+      ref={containerRef}
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#060814] via-[#03050c] to-[#0a0d1a] py-32 px-6 select-none shadow-[0_0_50px_rgba(3,5,12,0.8)]"
+    >
           {/* High-tech micro-texture */}
           <div className="absolute inset-0 tech-dot-grid opacity-25 pointer-events-none" />
           
@@ -488,8 +489,6 @@ export default function Projects() {
             </div>
           </div>
         </div>
-
-      </div>
-    </section>
-  );
+      </>
+    );
 }

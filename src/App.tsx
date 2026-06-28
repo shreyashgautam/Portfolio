@@ -17,6 +17,7 @@ import Contact from "./components/Contact";
 import Loader from "./components/Loader";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
+import ThreeDBackground from "./components/ThreeDBackground";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -90,8 +91,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white selection:bg-[#FF4B00]/30 selection:text-[#FF4B00] relative md:cursor-none">
+    <div className="min-h-screen bg-[#03050c] text-white selection:bg-[#FF4B00]/30 selection:text-[#FF4B00] relative md:cursor-none">
       
+      {/* 3D Interactive Background Constellation */}
+      {!isLoading && <ThreeDBackground />}
+
       {/* Animated custom mouse cursor */}
       <CustomCursor />
       

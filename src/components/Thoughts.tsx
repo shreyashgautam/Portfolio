@@ -35,7 +35,7 @@ const thoughtPosts: ThoughtPost[] = [
 
 export default function Thoughts() {
   return (
-    <section id="thoughts" className="relative px-4 sm:px-8 py-24 bg-gray-950 border-t border-white/5 overflow-hidden">
+    <section id="thoughts" className="relative px-4 sm:px-8 py-24 bg-gray-950/40 border-t border-white/5 overflow-hidden">
       
       {/* Immersive technical grid background element */}
       <div className="absolute inset-0 tech-dot-grid opacity-[0.05] pointer-events-none" />
@@ -44,13 +44,10 @@ export default function Thoughts() {
       <div className="absolute top-1/4 left-1/3 w-[30vw] h-[30vw] rounded-full bg-blue-900/5 glow-spot pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[35vw] h-[35vw] rounded-full bg-[#FF4B00]/4 glow-spot pointer-events-none" />
 
-      {/* Massive editorial background word "Thoughts" with precise numeric counter */}
+      {/* Massive editorial background word "Thoughts" */}
       <div className="absolute top-[3%] sm:top-[6%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
           Thoughts
-          <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-            ({thoughtPosts.length + 1})
-          </span>
         </h2>
       </div>
 
@@ -161,7 +158,6 @@ export default function Thoughts() {
                   <ArrowUpRight className="w-3 h-3" />
                 </div>
               </motion.a>
-              <span className="font-mono text-[8px] text-gray-600">SYS_V1.0.1</span>
             </div>
 
             {/* Glowing Accent line */}

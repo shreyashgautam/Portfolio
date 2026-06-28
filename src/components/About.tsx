@@ -9,13 +9,10 @@ export default function About() {
       {/* Background Glow */}
       <div className="absolute top-1/2 right-10 w-[30vw] h-[30vw] rounded-full bg-blue-500/5 glow-spot" />
 
-      {/* Massive editorial background word "Profile" with precise numeric counter */}
+      {/* Massive editorial background word "Profile" */}
       <div className="absolute top-[3%] sm:top-[6%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
           Profile
-          <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-            (01)
-          </span>
         </h2>
       </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import ThreeDLoaderAnimation from "./ThreeDLoaderAnimation";
 
 interface LoaderProps {
   onComplete: () => void;
@@ -70,88 +71,74 @@ export default function Loader({ onComplete }: LoaderProps) {
         transition: { duration: 0.6, ease: "easeInOut" } 
       }}
     >
+      {/* 3D Holographic Particle Core using Three.js */}
+      <ThreeDLoaderAnimation progress={progress} />
+
       {/* Corner engineering marks for the structural look */}
       <div className="absolute top-6 left-6 font-mono text-[9px] text-gray-700 tracking-widest">+ SYSTEM_BOOT</div>
       <div className="absolute top-6 right-6 font-mono text-[9px] text-gray-700 tracking-widest">STABLE_V1.0.1 // (76)</div>
       <div className="absolute bottom-6 left-6 font-mono text-[9px] text-gray-700 tracking-widest">+ SHREYASH_GAUTAM</div>
       <div className="absolute bottom-6 right-6 font-mono text-[9px] text-gray-700 tracking-widest">PORT_3000 // IN</div>
 
-      <div className="relative flex flex-col items-center">
-        {/* Glowing visual backdrop */}
-        <div className="absolute w-64 h-64 bg-[#FF4B00]/10 rounded-full blur-3xl -z-10 animate-pulse" />
+      <div className="relative flex flex-col items-center justify-center z-10 pointer-events-none select-none">
+        {/* Futuristic SVG HUD Dial */}
+        <div className="relative w-48 h-48 sm:w-60 sm:h-60 flex items-center justify-center mb-6">
+          {/* Outer rotating dashed ring */}
+          <svg className="absolute w-full h-full animate-[spin_12s_linear_infinite]" viewBox="0 0 100 100">
+            <circle 
+              cx="50" 
+              cy="50" 
+              r="45" 
+              fill="none" 
+              stroke="#FF4B00" 
+              strokeWidth="0.5" 
+              strokeDasharray="4, 6" 
+              opacity="0.4"
+            />
+          </svg>
 
-        {/* Animated Barcode Box */}
-        <div className="relative mb-8 px-8 py-6 bg-gray-950/80 border border-white/5 rounded-xl backdrop-blur-md flex flex-col items-center">
-          
-          {/* Laser Scanner Line Overlay */}
-          <motion.div 
-            className="absolute left-0 right-0 h-[2px] bg-[#FF4B00] shadow-[0_0_12px_#FF4B00] z-20 pointer-events-none"
-            initial={{ top: "10%" }}
-            animate={{ top: ["10%", "90%", "10%"] }}
-            transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
-          />
+          {/* Middle rotating ticks ring */}
+          <svg className="absolute w-[86%] h-[86%] animate-[spin_8s_linear_infinite_reverse]" viewBox="0 0 100 100">
+            <circle 
+              cx="50" 
+              cy="50" 
+              r="40" 
+              fill="none" 
+              stroke="#00E5FF" 
+              strokeWidth="1.2" 
+              strokeDasharray="1, 8" 
+              opacity="0.6"
+            />
+          </svg>
 
-          {/* Barcode Lines Container with scale animation */}
-          <div className="flex items-end h-16 gap-[1.5px] px-6 py-2 relative">
-            {barcodeBars.map((width, idx) => (
-              <motion.div
-                key={idx}
-                className="bg-[#FF4B00] rounded-t-sm"
-                style={{ width: `${width}px` }}
-                initial={{ height: 0 }}
-                animate={{ height: "100%" }}
-                transition={{ 
-                  duration: 0.8, 
-                  delay: idx * 0.02, 
-                  ease: "easeOut" 
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Barcode Text & (76) Badge precisely matching the screenshots */}
-          <div className="flex items-center gap-3 mt-4">
-            <span className="font-mono text-[10px] tracking-[0.25em] text-[#FF4B00] font-bold">
-              S. GAUTAM
-            </span>
-            <span className="font-mono text-[9px] text-gray-500 font-semibold bg-white/5 px-1.5 py-0.5 rounded border border-white/5">
-              (76)
-            </span>
-          </div>
-
-          {/* Percentage Counter */}
-          <div className="mt-4 flex items-baseline gap-1 font-mono">
-            <span className="text-xs text-gray-400">LOADING</span>
-            <span className="text-lg font-bold text-white tracking-wider">
-              {progress}%
-            </span>
+          {/* Inner solid border ring with crosshair dots */}
+          <div className="absolute w-[72%] h-[72%] rounded-full border border-white/10 flex items-center justify-center bg-gray-950/20 backdrop-blur-[2px]">
+            {/* Top crosshair dot */}
+            <div className="absolute top-0 w-1 h-1 bg-[#FF4B00] rounded-full -translate-y-1/2" />
+            {/* Bottom crosshair dot */}
+            <div className="absolute bottom-0 w-1 h-1 bg-[#FF4B00] rounded-full translate-y-1/2" />
+            
+            {/* The actual percentage display inside */}
+            <div className="flex flex-col items-center justify-center">
+              <span className="font-mono text-[8px] tracking-[0.3em] text-[#FF4B00]/70 uppercase font-bold mb-1">
+                BOOT
+              </span>
+              <h1 className="font-serif text-4xl sm:text-5xl font-light text-white tracking-wider flex items-baseline">
+                {progress}
+                <span className="font-mono text-sm text-[#FF4B00] ml-0.5">%</span>
+              </h1>
+              <span className="font-mono text-[7px] text-gray-500 tracking-widest mt-1">
+                SYS_LNK // 76
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Live fast scrolling terminal simulation */}
-        <div className="h-10 flex flex-col items-center justify-center font-mono">
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={logIndex}
-              className="text-[10px] tracking-wider text-[#FF4B00]/80 font-semibold"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.15 }}
-            >
-              &gt;&gt;&nbsp;{logs[logIndex]}
-            </motion.p>
-          </AnimatePresence>
-        </div>
-
-        {/* Visual engineering line indicator */}
-        <div className="w-48 h-[1px] bg-white/5 mt-2 relative overflow-hidden">
-          <motion.div 
-            className="absolute left-0 top-0 bottom-0 bg-[#FF4B00]"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "easeOut" }}
-          />
+        {/* Live fast scrolling terminal logs at the bottom */}
+        <div className="h-6 flex flex-col items-center justify-center font-mono">
+          <p className="text-[10px] sm:text-xs tracking-wider text-gray-400 font-medium">
+            &gt;&gt;&nbsp;<span className="text-[#FF4B00] font-semibold">{logs[logIndex]}</span>
+          </p>
         </div>
       </div>
     </motion.div>

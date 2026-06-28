@@ -188,18 +188,15 @@ function ScrollRevealedWeapon({ weapon, idx }: ScrollRevealedWeaponProps) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative px-4 sm:px-8 py-24 bg-[#050814] border-t border-white/5 overflow-hidden">
+    <section id="skills" className="relative px-4 sm:px-8 py-24 bg-[#050814]/40 border-t border-white/5 overflow-hidden">
       
       {/* Exquisite bespoke ambient high-tech particle grid background */}
       <div className="absolute inset-0 tech-dot-grid opacity-5 pointer-events-none" />
 
-      {/* Massive editorial background word "Capabilities" with precise numeric counter */}
+      {/* Massive editorial background word "Capabilities" */}
       <div className="absolute top-[3%] sm:top-[6%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
           Capabilities
-          <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-            ({coreWeapons.length})
-          </span>
         </h2>
       </div>
       
@@ -252,9 +249,6 @@ export default function Skills() {
           <p className="font-mono text-[9px] sm:text-xs text-gray-500 tracking-wide">
             // STATUS: SYSTEMS NOMINAL // CORE VERIFIED // NO SIMULATION DECLARED
           </p>
-          <span className="font-mono text-[9px] text-gray-500 tracking-widest uppercase">
-            // SPEC_REVISION: v2.5.1
-          </span>
         </div>
 
       </div>

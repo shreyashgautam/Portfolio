@@ -89,7 +89,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative px-6 sm:px-[10vw] py-24 bg-zinc-950 border-t border-zinc-900 overflow-hidden">
+    <section id="contact" className="relative px-6 sm:px-[10vw] py-24 bg-zinc-950/40 border-t border-zinc-900 overflow-hidden">
       
       {/* Dynamic Concentric Circular Waves / Radar Pattern Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.04]">
@@ -116,13 +116,10 @@ export default function Contact() {
       <div className="absolute top-1/3 left-1/4 w-[35vw] h-[35vw] rounded-full bg-blue-900/5 glow-spot pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[30vw] h-[30vw] rounded-full bg-[#FF4B00]/4 glow-spot pointer-events-none" />
 
-      {/* Massive editorial background word "Contact" with precise numeric counter */}
+      {/* Massive editorial background word "Contact" */}
       <div className="absolute top-[3%] sm:top-[6%] left-[6%] md:left-[10%] select-none pointer-events-none z-0 text-left">
-        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter relative">
+        <h2 className="font-serif text-[11vw] font-bold leading-none text-[#FF4B00]/5 tracking-tighter">
           Contact
-          <span className="absolute -top-2 sm:-top-4 -right-10 sm:-right-14 font-mono text-[10px] sm:text-xs md:text-sm text-gray-500 font-black bg-[#FF4B00]/10 border border-[#FF4B00]/20 px-3 py-1 rounded-full select-none">
-            (07)
-          </span>
         </h2>
       </div>
 

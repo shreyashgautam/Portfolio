@@ -59,7 +59,7 @@ export default function Hero({ onExploreClick }: HeroProps) {
   const nameLetters = Array.from("SHREYASH GAUTAM");
 
   return (
-    <section id="home" className="relative min-h-[95vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 pt-24 pb-16 overflow-hidden bg-[#03050c] text-white">
+    <section id="home" className="relative min-h-[95vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 pt-24 pb-16 overflow-hidden bg-transparent text-white">
       
       {/* 1. IMMERSIVE ANIMATED TOPOGRAPHIC & GEOSPATIAL VECTOR BACKGROUND */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 select-none">
