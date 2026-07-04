@@ -13,7 +13,7 @@ export const personalInfo = {
   googleSheetUrl: "", // Paste your Google App Script Web App URL here to save to Google Sheets (online Excel)
   phone: "+91 79036 32892",
   location: "Chennai, Tamil Nadu",
-  resumeUrl: "https://drive.google.com/file/d/13JJC0lg12URh2JtiMHMq1r1Zlfgq7fpx/view?usp=drive_link", 
+  resumeUrl: "https://drive.google.com/file/d/13JJC0lg12URh2JtiMHMq1r1Zlfgq7fpx/view?usp=drive_link",
   avatarUrl: shreyash1, // Professional portrait (smiling)
   laptopUrl: shreyash2, // Professional at laptop (working)
   socials: {
@@ -145,11 +145,13 @@ export const projects: Project[] = [
       "7-agent AI pipeline for triage, OCR, drug interaction, and diagnostics.",
       "OCR ingestion system for scanned PDF case sheets and prescriptions."
     ],
+    github: "https://github.com/shreyashgautam/ClinSight-AI",
+    live: "https://clinsightai.vercel.app/",
     category: "AI Healthcare Platform"
   },
   {
     id: "proj-2",
-    title: "ThreatShield",
+    title: "SentinelAI",
     subtitle: "AI-Powered Insider Threat Detection System",
     date: "Jul 2025 - Present",
     description: "An enterprise-grade AI and blockchain-powered insider threat detection system with 98.7% accuracy, real-time monitoring, and immutable audit trails for cybersecurity intelligence.",
@@ -164,6 +166,8 @@ export const projects: Project[] = [
       "Blockchain-based immutable audit trail for forensic investigation.",
       "Real-time visual dashboard with multi-channel alerts and containment scripts."
     ],
+    github: "https://github.com/shreyashgautam/SentinelAI-ThreatShield",
+    live: "https://dataquestfinal-33.vercel.app/",
     category: "AI Security System"
   },
   {
@@ -183,6 +187,8 @@ export const projects: Project[] = [
       "Fast barcode-based book tracking and search indexer.",
       "Automated email alert system for overdue books and reservation availability."
     ],
+    github: "https://github.com/shreyashgautam/LIBRARY_MANAGEMENT",
+    live: "https://github.com/shreyashgautam/LIBRARY_MANAGEMENT",
     category: "Full Stack"
   },
   {
@@ -202,6 +208,8 @@ export const projects: Project[] = [
       "Real-time admin monitoring dashboard with check-in QR scanner.",
       "Automated ticket validation, PDF receipts, and automated email dispatch."
     ],
+    github: "https://github.com/shreyashgautam/V_event",
+    live: "https://v-event-phi.vercel.app/auth/register",
     category: "Web Platform"
   },
   {
@@ -221,26 +229,9 @@ export const projects: Project[] = [
       "Interactive question-based testing interface with immediate explanations.",
       "Deployed on Vercel with responsive dark-slate interface and scores analytics."
     ],
+    github: "https://github.com/shreyashgautam/Nptel_conversation_economics",
+    live: "https://conversation-economics-nptel.vercel.app/",
     category: "Web App"
-  },
-  {
-    id: "proj-6",
-    title: "CryptoClash",
-    subtitle: "CTF Event for Cybersecurity Enthusiasts",
-    date: "Apr 2025",
-    description: "CryptoClash is a thrilling CTF event hosted by VIT Chennai combining cryptography, ethical hacking, and logical puzzles to promote cybersecurity awareness.",
-    techStack: ["React.js", "Tailwind CSS", "shadcn/ui", "Vercel"],
-    achievements: [
-      { label: "CTF Tracks", value: "4 Domains" },
-      { label: "Participants", value: "200+" },
-      { label: "Frontend", value: "Live & Ready" }
-    ],
-    features: [
-      "Interactive Capture The Flag challenge panel.",
-      "Tracks covering Cryptography, Reverse Engineering, Forensics, and Web Exploitation.",
-      "Fully responsive interface with real-time countdown, rules schedule, and team registrations."
-    ],
-    category: "CTF / Frontend"
   }
 ];
 
@@ -289,11 +280,19 @@ export const skillCategories: SkillCategory[] = [
 
 export const certificates: Certificate[] = [
   {
+    id: "cert-0",
+    title: "GLITCHCON 2.0 – Domain Winner",
+    issuer: "HACKERRANK × VIT CHENNAI",
+    year: "2026",
+    description: "Won the Domain Winner title at GLITCHCON 2.0, a national-level hackathon organized at VIT Chennai. Developed an innovative AI-powered solution, competing against top teams from across the country. The event was hosted in collaboration with HackerRank, MellonAI, Kathir Memorial Hospital, and Arpina Solutions, showcasing excellence in innovation, problem-solving, and real-world technology development.",
+    badgeText: " Domain Winner"
+  },
+  {
     id: "cert-1",
     title: "DataQuest 2.0 - 2nd Position",
     issuer: "VIT University",
     year: "2025",
-    description: "Secured 2nd place among 100+ competing teams in DataQuest 2.0 for developing the ThreatShield insider threat intelligence system.",
+    description: "Secured 2nd place among 100+ competing teams in DataQuest 2.0 for developing the SentinelAI-ThreatShield insider threat intelligence system.",
     badgeText: "Runner-Up"
   },
   {
@@ -314,27 +313,28 @@ export const certificates: Certificate[] = [
   },
   {
     id: "cert-4",
-    title: "CRTFHQ First 60 Fellowship",
-    issuer: "CRTFHQ",
-    year: "2024",
-    description: "Selected as one of the exclusive first 60 fellows globally for technology, system design, and product leadership excellence.",
-    badgeText: "Fellowship"
+    title: "Top 7 in Branch - AI & ML",
+    issuer: "VIT Chennai",
+    year: "2026",
+    description: "Achieved academic excellence ranking within the top 12 students in the entire Artificial Intelligence & Machine Learning cohort at VIT.",
+    badgeText: "Academic"
+
   },
   {
     id: "cert-5",
     title: "Summer Internship Experience",
     issuer: "Tata Power Central Odisha Distribution Limited",
-    year: "Summer 2024",
+    year: "2024",
     description: "Recognized for completing practical industrial projects on smart grid tracking, power systems automation, and field intelligence.",
     badgeText: "Internship"
   },
   {
     id: "cert-6",
-    title: "Top 12 in Branch - AI & ML",
-    issuer: "VIT Chennai",
-    year: "Academic Year",
-    description: "Achieved academic excellence ranking within the top 12 students in the entire Artificial Intelligence & Machine Learning cohort at VIT.",
-    badgeText: "Academic"
+    title: "CRTFHQ First 60 Fellowship",
+    issuer: "CRTFHQ",
+    year: "2024",
+    description: "Selected as one of the exclusive first 60 fellows globally for technology, system design, and product leadership excellence.",
+    badgeText: "Fellowship"
   },
   {
     id: "cert-7",
@@ -346,18 +346,11 @@ export const certificates: Certificate[] = [
   },
   {
     id: "cert-8",
-    title: "Food Stall Committee Member",
-    issuer: "Vibrance 2025 - VIT Chennai",
-    year: "Jan 2025 - Mar 2025",
+    title: "OffStage Coordinator",
+    issuer: "Vibrance 2026 - VIT Chennai",
+    year: "2026",
     description: "Managed logistics, crowd security, and food stall merchant relations for the grand cultural festival serving 3,000+ active attendees.",
     badgeText: "Leadership"
   },
-  {
-    id: "cert-9",
-    title: "Multiple Hackathon Participations",
-    issuer: "Various Technical Societies",
-    year: "2024",
-    description: "Acquired critical competitive experience and teamwork validation across multiple high-tempo coding hackathons.",
-    badgeText: "Participation"
-  }
+
 ];

@@ -37,48 +37,6 @@ export default function Certificates() {
   // Map scroll progress (0 to 1) to horizontal translation (0 to -scrollRange in px)
   const x = useTransform(scrollYProgress, [0, 1], [0, -scrollRange]);
 
-  // Generates a mathematically perfect, symmetrical 24-point scalloped seal vector path matching the screenshot
-  const getScallopedPath = () => {
-    const points: string[] = [];
-    for (let i = 0; i < 24; i++) {
-      const angle = (i * Math.PI) / 12;
-      const r1 = 44; // outer radius
-      const r2 = 38; // inner radius
-      const r = i % 2 === 0 ? r1 : r2;
-      const xPt = 50 + r * Math.cos(angle);
-      const yPt = 50 + r * Math.sin(angle);
-      points.push(`${xPt.toFixed(2)},${yPt.toFixed(2)}`);
-    }
-    return `M ${points.join(" L ")} Z`;
-  };
-
-  const scallopedPath = getScallopedPath();
-
-  const getAwardImage = (id: string) => {
-    switch (id) {
-      case "cert-1": // DataQuest 2.0 (ThreatShield Security)
-        return "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600&auto=format&fit=crop";
-      case "cert-2": // TechnoVIT 2024 (Coding Hackathon)
-        return "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600&auto=format&fit=crop";
-      case "cert-3": // Web Works '24 (Innovative Tech)
-        return "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=600&auto=format&fit=crop";
-      case "cert-4": // CRTFHQ Fellowship (Futuristic)
-        return "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop";
-      case "cert-5": // Tata Power Internship (Energy Grid)
-        return "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=600&auto=format&fit=crop";
-      case "cert-6": // VIT Chennai AI/ML (Neural Art)
-        return "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=600&auto=format&fit=crop";
-      case "cert-7": // Full Web Dev (Code Lines)
-        return "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop";
-      case "cert-8": // Food Stall (Vibrance Lights)
-        return "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=600&auto=format&fit=crop";
-      case "cert-9": // Team Coding
-        return "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=600&auto=format&fit=crop";
-      default:
-        return "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop";
-    }
-  };
-
   return (
     <section 
       ref={targetRef} 
@@ -125,18 +83,17 @@ export default function Certificates() {
             className="flex gap-6 sm:gap-8 px-[6vw] md:px-[10vw] w-max items-center"
           >
             {certificates.map((cert, idx) => {
-              // Custom category abbreviation initials & matching icons
+              // Custom category abbreviation initials, matching icons, and dynamic premium color themes
               const getBadgeMeta = (badgeText: string) => {
                 const lower = badgeText.toLowerCase();
-                if (lower.includes("winner")) return { tag: "WIN", icon: Trophy };
-                if (lower.includes("runner")) return { tag: "RUN", icon: Award };
-                if (lower.includes("idea")) return { tag: "IDE", icon: Sparkles };
-                if (lower.includes("fellow")) return { tag: "FEL", icon: Bookmark };
-                if (lower.includes("intern")) return { tag: "INT", icon: Terminal };
-                if (lower.includes("acad")) return { tag: "ACA", icon: Award };
-                if (lower.includes("cert")) return { tag: "CER", icon: Terminal };
-                if (lower.includes("leader")) return { tag: "LEA", icon: Bookmark };
-                return { tag: "PAR", icon: Trophy };
+                if (lower.includes("winner")) return { tag: "WIN", icon: Trophy, color: "#EAB308", borderGlow: "rgba(234,179,8,0.15)" };
+                if (lower.includes("runner")) return { tag: "RUN", icon: Award, color: "#14B8A6", borderGlow: "rgba(20,184,166,0.15)" };
+                if (lower.includes("idea")) return { tag: "IDE", icon: Sparkles, color: "#D946EF", borderGlow: "rgba(217,70,239,0.15)" };
+                if (lower.includes("fellow")) return { tag: "FEL", icon: Bookmark, color: "#F43F5E", borderGlow: "rgba(244,63,94,0.15)" };
+                if (lower.includes("intern")) return { tag: "INT", icon: Terminal, color: "#3B82F6", borderGlow: "rgba(59,130,246,0.15)" };
+                if (lower.includes("acad")) return { tag: "ACA", icon: Award, color: "#6366F1", borderGlow: "rgba(99,102,241,0.15)" };
+                if (lower.includes("leader")) return { tag: "LEA", icon: Bookmark, color: "#10B981", borderGlow: "rgba(16,185,129,0.15)" };
+                return { tag: "CER", icon: Terminal, color: "#FF4B00", borderGlow: "rgba(255,75,0,0.15)" };
               };
 
               const meta = getBadgeMeta(cert.badgeText);
@@ -145,78 +102,94 @@ export default function Certificates() {
               return (
                 <motion.div
                   key={cert.id}
-                  className="w-[300px] sm:w-[360px] md:w-[390px] h-[450px] sm:h-[490px] bg-gradient-to-br from-[#0e0f17] via-[#08090d] to-[#040508] rounded-[28px] border border-zinc-800/40 flex flex-col justify-between p-5 sm:p-7 hover:border-[#FF4B00]/40 hover:shadow-[0_20px_50px_rgba(255,75,0,0.15)] transition-all duration-500 group select-none text-left shrink-0 relative overflow-hidden"
-                  whileHover={{ y: -6 }}
+                  className="w-[280px] sm:w-[320px] md:w-[350px] h-[280px] sm:h-[300px] bg-gradient-to-br from-[#0e0f17] via-[#08090d] to-[#040508] rounded-[24px] border border-zinc-800/40 flex flex-col justify-between p-6 transition-all duration-500 group select-none text-left shrink-0 relative overflow-hidden"
+                  whileHover={{ 
+                    y: -6,
+                    borderColor: `${meta.color}40`,
+                    boxShadow: `0 20px 40px ${meta.borderGlow}`
+                  }}
                 >
                   {/* Premium Top Highlight line that ignites on hover */}
-                  <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-zinc-800/40 to-transparent group-hover:via-[#FF4B00] transition-all duration-700" />
+                  <div 
+                    className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-zinc-800/40 to-transparent transition-all duration-700" 
+                    style={{ backgroundImage: `linear-gradient(to right, transparent, ${meta.color}cc, transparent)` }}
+                  />
 
                   {/* High-impact background neon mist on hover */}
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-[#FF4B00]/4 rounded-full blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                  <div 
+                    className="absolute -right-12 -top-12 w-32 h-32 rounded-full blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" 
+                    style={{ backgroundColor: `${meta.color}0a` }}
+                  />
+
+                  {/* Symmetrical watermarked background identifier (bleeding typography) */}
+                  <div className="absolute -bottom-8 -right-8 font-serif text-[100px] sm:text-[120px] font-black text-white/[0.015] leading-none select-none pointer-events-none group-hover:text-white/[0.025] transition-all duration-500">
+                    {cert.year.match(/\d{4}/)?.[0] || "0" + (idx + 1)}
+                  </div>
 
                   {/* Top Row: Category Header & Premium Pill Year Label */}
-                  <div className="flex items-center justify-between border-b border-zinc-900/60 pb-3 sm:pb-3.5 relative z-10">
-                    <span className="font-mono text-[9px] sm:text-[10px] text-zinc-400 font-extrabold tracking-widest uppercase group-hover:text-zinc-200 transition-colors duration-300 truncate max-w-[200px] sm:max-w-[240px]">
-                      {cert.issuer} // {cert.badgeText}
+                  <div className="flex items-center justify-between border-b border-zinc-900/60 pb-3 relative z-10">
+                    <span className="font-mono text-[9px] sm:text-[10px] text-zinc-400 font-extrabold tracking-widest uppercase group-hover:text-zinc-200 transition-colors duration-300 truncate max-w-[180px] sm:max-w-[220px]">
+                      {cert.issuer}
                     </span>
-                    <span className="font-mono text-[10px] sm:text-xs text-[#FF4B00] font-black tracking-wider border border-[#FF4B00]/20 bg-[#FF4B00]/5 px-2.5 py-0.5 rounded-full uppercase">
+                    <span 
+                      className="font-mono text-[9px] sm:text-[10px] font-black tracking-wider border px-2.5 py-0.5 rounded-full uppercase"
+                      style={{ 
+                        color: meta.color, 
+                        borderColor: `${meta.color}30`,
+                        backgroundColor: `${meta.color}08`
+                      }}
+                    >
                       {cert.year}
                     </span>
                   </div>
 
-                  {/* Middle Row: Curated high-res themed photo frame with integrated scalloped award seal */}
-                  <div className="relative w-full h-[150px] sm:h-[185px] rounded-2xl overflow-hidden border border-zinc-800/50 bg-[#05060a] z-10 my-3 group-hover:border-zinc-700/50 transition-colors duration-500 shadow-md">
-                    <img 
-                      src={getAwardImage(cert.id)} 
-                      alt={cert.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover opacity-35 group-hover:opacity-55 group-hover:scale-[1.04] transition-all duration-700 pointer-events-none"
-                    />
-                    {/* Dark gradient vignette over the image */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/10 to-transparent" />
-                    
-                    {/* Embedded Symmetrical rotating award seal in the corner */}
-                    <div className="absolute bottom-3 right-3 w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
-                      {/* Rotating starburst outline */}
-                      <svg 
-                        className="absolute w-full h-full text-zinc-700/40 group-hover:text-[#FF4B00]/30 transition-colors duration-500 animate-[spin_40s_linear_infinite]" 
-                        viewBox="0 0 100 100" 
-                        fill="currentColor"
+                  {/* Middle Content Section (Icon, Badge, Title, Description) */}
+                  <div className="flex flex-col gap-2.5 relative z-10 my-auto py-2">
+                    {/* Badge / Category Pill */}
+                    <div className="flex items-center gap-2">
+                      <div 
+                        className="flex items-center gap-1.5 border px-2.5 py-0.5 rounded-md font-mono text-[8px] sm:text-[9px] font-bold uppercase tracking-wider"
+                        style={{ 
+                          color: meta.color, 
+                          borderColor: `${meta.color}25`,
+                          backgroundColor: `${meta.color}08`
+                        }}
                       >
-                        <path d={scallopedPath} />
-                      </svg>
-                      
-                      {/* Fixed Inner seal body */}
-                      <div className="absolute w-[82%] h-[82%] rounded-full border border-zinc-800/80 group-hover:border-[#FF4B00]/40 transition-colors duration-500 flex flex-col items-center justify-center bg-[#07080c]/95 shadow-lg z-10">
-                        <BadgeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 group-hover:text-[#FF4B00] transition-colors duration-500 mb-0.5" />
-                        <span className="font-mono text-[7px] sm:text-[8px] font-black text-zinc-500 group-hover:text-white tracking-[0.1em] uppercase select-none transition-colors duration-500">
-                          {meta.tag}
-                        </span>
+                        <BadgeIcon className="w-2.5 h-2.5" />
+                        {cert.badgeText}
                       </div>
                     </div>
+
+                    {/* Title & Arrow */}
+                    <div className="flex items-start justify-between gap-3 mt-1">
+                      <h3 className="font-serif text-base sm:text-lg font-normal text-zinc-100 leading-snug group-hover:text-white transition-colors duration-500 line-clamp-2">
+                        {cert.title}
+                      </h3>
+                      {cert.credentialUrl && (
+                        <button 
+                          onClick={() => window.open(cert.credentialUrl, "_blank", "noopener,noreferrer")}
+                          className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg border flex items-center justify-center shrink-0 transition-all shadow-sm hover:rotate-45"
+                          style={{ 
+                            color: meta.color, 
+                            borderColor: `${meta.color}30`,
+                            backgroundColor: `${meta.color}05`
+                          }}
+                          title="View Credential"
+                        >
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Description */}
+                    <p className="font-sans text-[11px] sm:text-xs text-zinc-400 font-light leading-relaxed line-clamp-3 group-hover:text-zinc-200 transition-colors duration-300">
+                      {cert.description}
+                    </p>
                   </div>
 
-                  {/* Bottom Row: Title, Description and share arrow */}
-                  <div className="flex flex-col gap-2 sm:gap-2.5 relative z-10">
-                    <div className="flex items-end justify-between gap-4">
-                      {/* Text Details */}
-                      <div className="flex flex-col gap-1 sm:gap-1.5 transition-transform duration-500 origin-bottom-left group-hover:scale-[1.01]">
-                        <h3 className="font-serif text-base sm:text-lg font-normal text-zinc-100 leading-snug group-hover:text-white transition-colors duration-500 line-clamp-1">
-                          {cert.title}
-                        </h3>
-                        <p className="font-sans text-[11px] sm:text-xs text-zinc-400 font-light leading-relaxed line-clamp-2 group-hover:text-zinc-200 transition-colors duration-300">
-                          {cert.description}
-                        </p>
-                      </div>
-                      
-                      {/* Interactive diagonal arrow button */}
-                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-zinc-800/60 flex items-center justify-center text-zinc-500 shrink-0 group-hover:border-[#FF4B00]/50 group-hover:bg-[#FF4B00]/10 group-hover:text-[#FF4B00] transition-all duration-500 group-hover:rotate-45 shadow-sm">
-                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                      </div>
-                    </div>
-
-                    {/* Meta stamp footer */}
-                    <div className="border-t border-zinc-900/60 pt-3 mt-1 flex items-center justify-between font-mono text-[8px] sm:text-[9px] text-zinc-500 font-bold tracking-wider">
+                  {/* Bottom Row: Verification Info */}
+                  <div className="flex flex-col gap-2 relative z-10">
+                    <div className="border-t border-zinc-900/60 pt-3 flex items-center justify-between font-mono text-[8px] sm:text-[9px] text-zinc-500 font-bold tracking-wider">
                       <span className="group-hover:text-zinc-300 transition-colors duration-300">
                         SECURE LOG // ID_0{idx+1}
                       </span>

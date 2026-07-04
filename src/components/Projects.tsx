@@ -14,7 +14,7 @@ import {
   Terminal, 
   ArrowUpRight 
 } from "lucide-react";
-import clinsight1 from "../../assets/Projects/clinsight1.png";
+import clinsightPatients from "../../assets/Projects/clinsight_patients.png";
 import clinsightBg from "../../assets/Projects/clinsight_bg.jpg";
 import threatshieldBg from "../../assets/Projects/threatshield_bg.png";
 import threatshieldCard from "../../assets/Projects/threatshield_card.png";
@@ -22,6 +22,7 @@ import intellilibBg from "../../assets/Projects/intellilib_bg.png";
 import intellilibCard from "../../assets/Projects/intellilib_card.png";
 import eventopsBg from "../../assets/Projects/eventops_bg.png";
 import eventopsCard from "../../assets/Projects/eventops_card.png";
+import nptelCard from "../../assets/Projects/nptel_card.png";
 
 // Curated immersive visual content for each project to match the luxury editorial showcase
 const projectVisuals: Record<string, {
@@ -34,7 +35,7 @@ const projectVisuals: Record<string, {
 }> = {
   "proj-1": {
     bgImage: clinsightBg,
-    cardImage: clinsight1,
+    cardImage: clinsightPatients,
     sector: "Clinical RAG System",
     accentIcon: Activity,
     cardTitle: "7-Agent Intelligence",
@@ -66,7 +67,7 @@ const projectVisuals: Record<string, {
   },
   "proj-5": {
     bgImage: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200&auto=format&fit=crop",
-    cardImage: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=600&auto=format&fit=crop",
+    cardImage: nptelCard,
     sector: "Digital Education",
     accentIcon: Award,
     cardTitle: "8-Week Quiz Engine",
@@ -150,11 +151,15 @@ export default function Projects() {
   };
 
   const handleGithubClick = (projTitle: string) => {
-    window.open("https://github.com/shreyashgautam", "_blank", "noopener,noreferrer");
+    const proj = projects.find(p => p.title === projTitle);
+    const url = proj?.github || "https://github.com/shreyashgautam";
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const handleLiveClick = (projTitle: string) => {
-    window.open("https://github.com/shreyashgautam", "_blank", "noopener,noreferrer");
+    const proj = projects.find(p => p.title === projTitle);
+    const url = proj?.live || "https://github.com/shreyashgautam";
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -213,54 +218,44 @@ export default function Projects() {
                   variants={isEven ? itemVariantsLeft : itemVariantsRight}
                   className={`lg:col-span-6 w-full ${isEven ? "lg:order-1" : "lg:order-2"}`}
                 >
-                  <div className="relative aspect-[4/5] sm:aspect-[1.1] lg:aspect-[4/5] w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 group/img bg-slate-900">
+                  <div className="group/browser relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-950/40 border border-white/10 shadow-2xl transition-all duration-500 hover:border-white/20 hover:shadow-[#FF4B00]/5">
                     
-                    {/* Rich Background Image */}
-                    <img 
-                      src={visual.bgImage} 
-                      alt={proj.title}
-                      className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover/img:scale-105 group-hover/img:grayscale-0 transition-all duration-1000 ease-out"
-                      referrerPolicy="no-referrer"
-                    />
-                    
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent opacity-80" />
-
-                    {/* Lower Floating High-Contrast White Card */}
-                    <div className="absolute bottom-6 left-6 right-6 sm:right-auto sm:w-76 bg-white text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl z-20 flex flex-col gap-3 sm:gap-4 transform group-hover/img:-translate-y-2 transition-transform duration-500 border border-gray-100">
+                    {/* Browser Header Bar */}
+                    <div className="h-10 border-b border-white/5 bg-slate-900/60 flex items-center px-4 justify-between select-none">
+                      {/* Window Controls */}
+                      <div className="flex items-center gap-1.5">
+                        <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+                        <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+                        <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+                      </div>
                       
-                      {/* Interactive Card Product Screen/Illustration */}
-                      <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gray-50 border border-gray-100 shadow-sm select-none">
-                        <img 
-                          src={visual.cardImage} 
-                          alt={`${proj.title} Showcase`} 
-                          className="w-full h-full object-cover group-hover/img:scale-110 transition-transform duration-1000 ease-out"
-                          referrerPolicy="no-referrer"
-                        />
-                        <div className="absolute inset-0 bg-gray-900/5" />
+                      {/* Address Bar */}
+                      <div className="flex-1 max-w-[200px] sm:max-w-xs mx-auto h-6 rounded bg-slate-950/60 border border-white/5 flex items-center justify-center px-3">
+                        <span className="font-mono text-[10px] text-gray-500 tracking-wider truncate">
+                          {proj.title.toLowerCase().replace(/\s+/g, "")}.ai
+                        </span>
                       </div>
-
-                      {/* Card Footer row */}
-                      <div className="flex items-center justify-between gap-4 mt-1">
-                        <div className="flex flex-col text-left">
-                          <span className="font-mono text-[8px] sm:text-[9px] text-[#FF4B00] uppercase tracking-widest font-bold">
-                            {visual.cardSubtitle}
-                          </span>
-                          <span className="font-serif text-sm sm:text-base font-bold text-gray-900 tracking-tight leading-tight mt-0.5">
-                            {visual.cardTitle}
-                          </span>
-                        </div>
-
-                        {/* Dynamic Action Trigger Arrow Button */}
-                        <button 
-                          id={`arrow-btn-${proj.id}`}
-                          onClick={() => handleLiveClick(proj.title)}
-                          className="w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center bg-white text-gray-700 hover:bg-[#FF4B00] hover:border-[#FF4B00] hover:text-white transition-all duration-300 shadow-sm group/arrow shrink-0"
-                          title="Open Live Preview"
-                        >
-                          <ArrowUpRight className="w-4 h-4 text-gray-700 group-hover/arrow:text-white group-hover/arrow:translate-x-0.5 group-hover/arrow:-translate-y-0.5 transition-all" />
-                        </button>
-                      </div>
+                      
+                      {/* Right action indicator */}
+                      <button 
+                        onClick={() => handleLiveClick(proj.title)}
+                        className="w-6 h-6 rounded flex items-center justify-center hover:bg-white/5 text-gray-400 hover:text-white transition-all"
+                        title="Open Live Preview"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    
+                    {/* Browser Content / Screenshot Screen */}
+                    <div className="relative w-full h-[calc(100%-2.5rem)] overflow-hidden bg-slate-900">
+                      <img 
+                        src={visual.cardImage} 
+                        alt={`${proj.title} Showcase`} 
+                        className="w-full h-full object-cover object-top brightness-[0.82] contrast-[1.05] saturate-[0.95] group-hover/browser:brightness-95 group-hover/browser:scale-102 transition-all duration-1000 ease-out"
+                        referrerPolicy="no-referrer"
+                      />
+                      {/* Subtle Vignette overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent pointer-events-none" />
                     </div>
 
                   </div>
