@@ -45,6 +45,20 @@ export const educationList: Education[] = [
 export const experiences: Experience[] = [
   {
     id: "exp-1",
+    title: "Agentic AI Intern",
+    company: "Jharkhand Police Headquarters",
+    dateRange: "May 2026 - Jul 2026",
+    location: "Ranchi, Jharkhand",
+    category: "Internship",
+    description: "Engineered an Agentic AI-based Intelligent Investigation and Case Intelligence System using LLMs and RAG to accelerate analysis across FIRs, charge sheets, and case diaries.",
+    achievements: [
+      "Improved investigation document analysis efficiency by 70% across FIRs, charge sheets, and case diaries.",
+      "Integrated OCR, FAISS, semantic search, and multi-agent workflows for case summarization, timeline generation, and contextual question answering.",
+      "Reduced manual investigation effort by approximately 60% through intelligent automation pipelines."
+    ]
+  },
+  {
+    id: "exp-2",
     title: "Research Intern",
     company: "Samsung PRISM",
     dateRange: "Jul 2025 - Mar 2026",
@@ -57,7 +71,7 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    id: "exp-2",
+    id: "exp-3",
     title: "Summer Intern",
     company: "Tata Power Central Odisha Distribution Limited",
     dateRange: "May 2025 - Jul 2025",
@@ -71,7 +85,7 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    id: "exp-3",
+    id: "exp-4",
     title: "Undergraduate Teaching Assistant",
     company: "Vellore Institute Of Technology",
     dateRange: "Jan 2025 - Apr 2025",
@@ -84,7 +98,7 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    id: "exp-4",
+    id: "exp-5",
     title: "Vice Chairperson",
     company: "IEEE Photonics Society",
     dateRange: "Mar 2024 - Mar 2026",
@@ -98,7 +112,7 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    id: "exp-5",
+    id: "exp-6",
     title: "Off Stage Coordinator",
     company: "Vibrance 2026",
     dateRange: "Jan 2026 - Mar 2026",
@@ -112,7 +126,7 @@ export const experiences: Experience[] = [
     ]
   },
   {
-    id: "exp-6",
+    id: "exp-7",
     title: "Web Developer",
     company: "Robotics Club",
     dateRange: "Jan 2025 - Jan 2026",
@@ -130,6 +144,27 @@ export const experiences: Experience[] = [
 export const projects: Project[] = [
   {
     id: "proj-1",
+    title: "Revia",
+    subtitle: "Emotionally Immersive AI Messaging Platform",
+    date: "Jul 2026",
+    description: "A next-generation AI messaging platform that simulates emotionally immersive, human-like conversations through persona-driven chats with delayed replies, message bursts, contextual memory, and cinematic real-time interactions.",
+    techStack: ["React.js", "TypeScript", "Tailwind CSS", "Socket.IO", "Node.js", "AWS", "DynamoDB", "Groq API"],
+    achievements: [
+      { label: "Conversation Style", value: "Human-Like" },
+      { label: "Architecture", value: "Real-Time" },
+      { label: "Memory Layer", value: "Contextual RAG" }
+    ],
+    features: [
+      "Persona engine with tone, texting style, emotional pacing, and relationship-aware behavior.",
+      "Human-like messaging with short bursts, typing delays, follow-up nudges, and contextual mood shifts.",
+      "Real-time streaming architecture using Socket.IO, AWS Lambda, DynamoDB memory, and Groq-powered LLM inference."
+    ],
+    github: "https://github.com/shreyashgautam/Revia",
+    live: "https://revia-nine.vercel.app/",
+    category: "AI Messaging Platform"
+  },
+  {
+    id: "proj-2",
     title: "ClinSight AI",
     subtitle: "Agentic Clinical Intelligence Platform",
     date: "Mar 2026",
@@ -150,7 +185,7 @@ export const projects: Project[] = [
     category: "AI Healthcare Platform"
   },
   {
-    id: "proj-2",
+    id: "proj-3",
     title: "SentinelAI",
     subtitle: "AI-Powered Insider Threat Detection System",
     date: "Jul 2025 - Present",
@@ -171,7 +206,7 @@ export const projects: Project[] = [
     category: "AI Security System"
   },
   {
-    id: "proj-3",
+    id: "proj-4",
     title: "IntelliLib",
     subtitle: "Smart Library Management System",
     date: "Feb 2025",
@@ -192,7 +227,7 @@ export const projects: Project[] = [
     category: "Full Stack"
   },
   {
-    id: "proj-4",
+    id: "proj-5",
     title: "EventOps Platform",
     subtitle: "Complete Event Management Solution",
     date: "Sep 2024",
@@ -213,7 +248,7 @@ export const projects: Project[] = [
     category: "Web Platform"
   },
   {
-    id: "proj-5",
+    id: "proj-6",
     title: "NPTEL Quiz Tracker",
     subtitle: "NPTEL Quiz Practice Platform",
     date: "Mar 2025",

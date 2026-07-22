@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import clinsightPatients from "../../assets/Projects/clinsight_patients.png";
 import clinsightBg from "../../assets/Projects/clinsight_bg.jpg";
+import reviaImage from "../../assets/Projects/revia.png";
 import threatshieldBg from "../../assets/Projects/threatshield_bg.png";
 import threatshieldCard from "../../assets/Projects/threatshield_card.png";
 import intellilibBg from "../../assets/Projects/intellilib_bg.png";
@@ -32,8 +33,20 @@ const projectVisuals: Record<string, {
   accentIcon: any;
   cardTitle: string;
   cardSubtitle: string;
+  contentClassName?: string;
+  imageClassName?: string;
 }> = {
   "proj-1": {
+    bgImage: reviaImage,
+    cardImage: reviaImage,
+    sector: "AI Messaging",
+    accentIcon: Activity,
+    cardTitle: "Persona Engine",
+    cardSubtitle: "REVIA CONVERSATION CORE",
+    contentClassName: "bg-white p-2 sm:p-3",
+    imageClassName: "object-contain object-center rounded-xl border border-slate-200/80 shadow-[0_12px_40px_rgba(15,23,42,0.08)] brightness-100 contrast-100 saturate-100"
+  },
+  "proj-2": {
     bgImage: clinsightBg,
     cardImage: clinsightPatients,
     sector: "Clinical RAG System",
@@ -41,7 +54,7 @@ const projectVisuals: Record<string, {
     cardTitle: "7-Agent Intelligence",
     cardSubtitle: "AI TRIAGE & DIAGNOSTICS"
   },
-  "proj-2": {
+  "proj-3": {
     bgImage: threatshieldBg,
     cardImage: threatshieldCard,
     sector: "Cyber Intelligence",
@@ -49,7 +62,7 @@ const projectVisuals: Record<string, {
     cardTitle: "Real-time Auditing",
     cardSubtitle: "INSIDER THREAT DETECT"
   },
-  "proj-3": {
+  "proj-4": {
     bgImage: intellilibBg,
     cardImage: intellilibCard,
     sector: "Academic Systems",
@@ -57,7 +70,7 @@ const projectVisuals: Record<string, {
     cardTitle: "Barcode Indexer",
     cardSubtitle: "INTELLILIB CORES"
   },
-  "proj-4": {
+  "proj-5": {
     bgImage: eventopsBg,
     cardImage: eventopsCard,
     sector: "Fintech Platforms",
@@ -65,7 +78,7 @@ const projectVisuals: Record<string, {
     cardTitle: "Razorpay Ingestion",
     cardSubtitle: "EVENTOPS TRANSACTION"
   },
-  "proj-5": {
+  "proj-6": {
     bgImage: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1200&auto=format&fit=crop",
     cardImage: nptelCard,
     sector: "Digital Education",
@@ -73,7 +86,7 @@ const projectVisuals: Record<string, {
     cardTitle: "8-Week Quiz Engine",
     cardSubtitle: "NPTEL CONV ECONOMICS"
   },
-  "proj-6": {
+  "proj-7": {
     bgImage: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop",
     cardImage: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600&auto=format&fit=crop",
     sector: "Cyber War-Games",
@@ -247,11 +260,11 @@ export default function Projects() {
                     </div>
                     
                     {/* Browser Content / Screenshot Screen */}
-                    <div className="relative w-full h-[calc(100%-2.5rem)] overflow-hidden bg-slate-900">
+                    <div className={`relative w-full h-[calc(100%-2.5rem)] overflow-hidden bg-slate-900 ${visual.contentClassName || ""}`}>
                       <img 
                         src={visual.cardImage} 
                         alt={`${proj.title} Showcase`} 
-                        className="w-full h-full object-cover object-top brightness-[0.82] contrast-[1.05] saturate-[0.95] group-hover/browser:brightness-95 group-hover/browser:scale-102 transition-all duration-1000 ease-out"
+                        className={`w-full h-full ${visual.imageClassName || "object-cover object-top brightness-[0.82] contrast-[1.05] saturate-[0.95]"} group-hover/browser:brightness-95 group-hover/browser:scale-102 transition-all duration-1000 ease-out`}
                         referrerPolicy="no-referrer"
                       />
                       {/* Subtle Vignette overlay */}
