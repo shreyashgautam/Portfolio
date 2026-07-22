@@ -13,7 +13,7 @@ export const personalInfo = {
   googleSheetUrl: "", // Paste your Google App Script Web App URL here to save to Google Sheets (online Excel)
   phone: "+91 79036 32892",
   location: "Chennai, Tamil Nadu",
-  resumeUrl: "https://drive.google.com/file/d/13JJC0lg12URh2JtiMHMq1r1Zlfgq7fpx/view?usp=drive_link",
+  resumeUrl: "https://drive.google.com/file/d/1U2hp1BUFOk5PYFADm8j1dNA3z40fhjot/view?usp=drive_link",
   avatarUrl: shreyash1, // Professional portrait (smiling)
   laptopUrl: shreyash2, // Professional at laptop (working)
   socials: {
