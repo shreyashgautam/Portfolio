@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Shreyash Gautam — Portfolio
 
-# Run and deploy your AI Studio app
+My personal portfolio website showcasing my projects, technical skills, experience, and achievements in software development and AI/ML.
 
-This contains everything you need to run your app locally.
+🌐 **Live Website:** [shreyashgautam.vercel.app](https://shreyashgautam.vercel.app)
 
-View your app in AI Studio: https://ai.studio/apps/fc50f462-8695-4bac-989d-e874f290e462
+## Tech Stack
+- TypeScript
+- React
+- Vite
+- Three.js
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+```bash
+git clone https://github.com/shreyashgautam/Portfolio.git
+cd Portfolio
+npm install
+```
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run dev
+```
+
+## Deployment
+Deployed on Vercel.
+
+---
+
+Built with ❤️ by Shreyash Gautam.
